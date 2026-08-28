@@ -1,0 +1,25 @@
+[build]
+  publish = "."
+
+# Friendly aliases and the original upload filename all resolve to the policy page.
+[[redirects]]
+  from = "/privacy"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/freewill-privacy-policy.html"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
